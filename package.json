@@ -1,0 +1,58 @@
+{
+  "name": "vanilla-image-compress",
+  "version": "1.0.0",
+  "private": false,
+  "description": "A library for compressing images using vanilla JS.",
+  "keywords": [
+    "image",
+    "compress",
+    "compression",
+    "vanilla"
+  ],
+  "homepage": "https://app.jealer.com/en/vanilla-image-compress/",
+  "bugs": {
+    "url": "https://github.com/WangShai123/vanilla-image-compress/issues"
+  },
+  "license": "MIT",
+  "author": "Wang Shai <hiwangshai@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WangShai123/vanilla-image-compress.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "browser": "dist/index.umd.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "dist/index.umd.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "pack": "vp check --fix && vp pack",
+    "dev": "vp dev",
+    "test": "vp test",
+    "check": "vp check",
+    "lint": "vp lint"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.0",
+    "typescript": "^7.0.2",
+    "vite-plus": "^1.6.0"
+  },
+  "registry": {
+    "type": "git",
+    "url": "git+https://github.com/WangShai123/vanilla-image-compress.git"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
+  }
+}
