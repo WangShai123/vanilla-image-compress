@@ -22,29 +22,16 @@ export default defineConfig({
       platform: 'browser',
       minify: true,
       clean: true,
-      deps: {},
-      css: {
-        minify: true,
-        lightningcss: {
-          sourceMap: false,
-          targets: {
-            chrome: 94,
-            firefox: 93,
-            safari: (15 << 16) | (4 << 8),
-            edge: 94,
-          },
-        },
-      },
       outputOptions: {
-        globals: {},
+        comments: { annotation: false },
       },
       outExtensions({ format }) {
         return {
           js: format === 'es' ? '.js' : '.js',
         };
       },
-      dts: true,
-      exports: true,
+      dts: { generator: 'tsrs' },
+      exports: false,
       sourcemap: false,
     },
   ],

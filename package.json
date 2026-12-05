@@ -44,15 +44,12 @@
     "lint": "vp lint"
   },
   "devDependencies": {
-    "jsdom": "^31.0.0",
+    "jsdom": "^31.0.1",
     "typescript": "^7.0.2",
-    "vite-plus": "^1.6.0"
+    "vite-plus": "catalog:"
   },
   "registry": {
     "type": "git",
     "url": "git+https://github.com/WangShai123/vanilla-image-compress.git"
-  },
-  "allowScripts": {
-    "fsevents@2.3.3": true
   }
 }
