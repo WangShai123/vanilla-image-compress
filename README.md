@@ -2,9 +2,10 @@
 
 [中文文档](./README_ZH.md)
 
-A small, dependency-free browser library for resizing images and encoding them as
-JPEG or WebP data URLs using Canvas. Accepts image URLs, data URLs, `Blob` objects, and
-`File` objects. Includes TypeScript declarations and optional singleton reuse.
+A small, dependency-free browser library that reads JPEG, PNG, WebP, GIF, and
+other image formats the browser can decode. It uses Canvas to resize images and
+encode them as JPEG or WebP data URLs. Accepts image URLs, data URLs, `Blob`
+objects, and `File` objects. Includes TypeScript declarations and optional singleton reuse.
 
 ## Installation
 
@@ -62,7 +63,8 @@ input.addEventListener('change', () => {
     if (!blob) return;
 
     const formData = new FormData();
-    formData.append('image', blob, 'photo.jpg');
+    const extension = blob.type.split('/')[1];
+    formData.append('image', blob, `photo.${extension}`);
     // Send formData to your upload endpoint.
   });
 });
@@ -83,7 +85,7 @@ without a `data:image/...;base64,` prefix is not an image URL.
 
 | Option    | Type               | Default                              | Behavior                                       |
 | --------- | ------------------ | ------------------------------------ | ---------------------------------------------- |
-| `type`    | `'jpeg' \| 'webp'` | `'jpeg'`                             | Output image format.                           |
+| `type`    | `'jpeg' \| 'webp'` | `'webp'`                             | Output image format.                           |
 | `quality` | `number`           | `0.7`                                | JPEG or WebP encoder quality, from `0` to `1`. |
 | `width`   | `number`           | Original width                       | Output width in pixels.                        |
 | `height`  | `number`           | Output width / original aspect ratio | Output height in pixels.                       |
@@ -98,11 +100,11 @@ Options are not validated or clamped by this library. Use positive dimensions an
 a quality between `0` and `1`. The browser controls image encoding; a smaller output
 file size is not guaranteed.
 
-To output WebP:
+To output JPEG:
 
 ```js
 const compressor = createImgCompress(
-  { type: 'webp', quality: 0.8, width: 800 },
+  { type: 'jpeg', quality: 0.8, width: 800 },
   false
 );
 ```
@@ -173,7 +175,7 @@ base64 can throw an exception from `atob`.
 - Compression requires a browser with `Image`, `FileReader`, Canvas 2D, `Blob`,
   and `atob`. Run compression on the client, not during server rendering or in a
   plain Node.js process. Builds target ES2022.
-- Output supports JPEG and WebP, with JPEG as the default. WebP preserves
+- Output supports JPEG and WebP, with WebP as the default. WebP preserves
   transparency; JPEG does not. Animation and original file metadata are not
   preserved. Input formats depend on the browser's image decoder.
 - WebP output requires browser encoding support. If unsupported, Canvas falls

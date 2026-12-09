@@ -1,5 +1,5 @@
 export interface CompressOptions {
-  /** Output format. Defaults to jpeg. */
+  /** Output format. Defaults to webp. */
   type?: 'jpeg' | 'webp';
   /** JPEG or WebP quality from 0 to 1. Defaults to 0.7. */
   quality?: number;

@@ -4,7 +4,7 @@ import { convertBase64UrlToBlob } from './convert';
 export function createCompressInstance(
   options?: CompressOptions
 ): ImgCompressInstance {
-  const { type = 'jpeg', quality = 0.7, width, height } = options ?? {};
+  const { type = 'webp', quality = 0.7, width, height } = options ?? {};
   const config = { type, quality, width, height };
 
   return {

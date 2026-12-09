@@ -50,8 +50,8 @@ describe('image compression', () => {
   });
 
   it.each([
-    { options: undefined, mime: 'image/jpeg', quality: 0.7 },
-    { options: {}, mime: 'image/jpeg', quality: 0.7 },
+    { options: undefined, mime: 'image/webp', quality: 0.7 },
+    { options: {}, mime: 'image/webp', quality: 0.7 },
     {
       options: { type: 'jpeg', quality: 0.8 },
       mime: 'image/jpeg',
@@ -117,16 +117,13 @@ describe('image compression', () => {
   });
 
   it.each(['Blob', 'File'] as const)(
-    'compresses a %s using the configured format',
+    'compresses a %s using the default format',
     async (kind) => {
       const file =
         kind === 'File'
           ? new File(['source'], 'photo.png', { type: 'image/png' })
           : new Blob(['source'], { type: 'image/png' });
-      const compressor = createImgCompress(
-        { type: 'webp', quality: 0.6 },
-        false
-      );
+      const compressor = createImgCompress({ quality: 0.6 }, false);
       const callback = vi.fn();
 
       compressor.photoCompress(file, callback);
@@ -149,7 +146,7 @@ describe('image compression', () => {
   );
 
   it('passes through the actual encoder format when the browser falls back', () => {
-    const compressor = createImgCompress({ type: 'webp' }, false);
+    const compressor = createImgCompress(undefined, false);
     const callback = vi.fn();
     toDataURL.mockReturnValue('data:image/png;base64,AA==');
 

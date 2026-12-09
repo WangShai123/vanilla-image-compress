@@ -2,7 +2,7 @@
 
 [English](./README.md)
 
-一个无运行时依赖的轻量浏览器图片压缩库，使用 Canvas 调整图片尺寸并编码为
+一个无运行时依赖的轻量浏览器图片压缩库，读取 JPEG、PNG、WebP、GIF 等浏览器能解码的图片，使用 Canvas 调整图片尺寸并编码为
 JPEG 或 WebP 数据 URL。支持图片 URL、数据 URL、`Blob` 和 `File`，提供 TypeScript
 类型声明和可选的单例复用。
 
@@ -61,7 +61,8 @@ input.addEventListener('change', () => {
     if (!blob) return;
 
     const formData = new FormData();
-    formData.append('image', blob, 'photo.jpg');
+    const extension = blob.type.split('/')[1];
+    formData.append('image', blob, `photo.${extension}`);
     // 将 formData 发送到你的上传接口。
   });
 });
@@ -82,7 +83,7 @@ base64 内容不是图片 URL。
 
 | 配置项    | 类型               | 默认值                | 行为                                   |
 | --------- | ------------------ | --------------------- | -------------------------------------- |
-| `type`    | `'jpeg' \| 'webp'` | `'jpeg'`              | 输出图片格式。                         |
+| `type`    | `'jpeg' \| 'webp'` | `'webp'`              | 输出图片格式。                         |
 | `quality` | `number`           | `0.7`                 | JPEG 或 WebP 编码质量，取 `0` 到 `1`。 |
 | `width`   | `number`           | 原图宽度              | 输出宽度，单位为像素。                 |
 | `height`  | `number`           | 输出宽度 / 原图宽高比 | 输出高度，单位为像素。                 |
@@ -95,11 +96,11 @@ base64 内容不是图片 URL。
 库本身不校验或限制配置值。请使用正数尺寸和 `0` 到 `1` 之间的质量值。
 图片编码由浏览器实现，不保证输出文件一定更小。
 
-输出 WebP：
+输出 JPEG：
 
 ```js
 const compressor = createImgCompress(
-  { type: 'webp', quality: 0.8, width: 800 },
+  { type: 'jpeg', quality: 0.8, width: 800 },
   false
 );
 ```
@@ -166,7 +167,7 @@ const replacement = getImgCompressInstance({ quality: 0.9 });
 - 压缩需要浏览器提供 `Image`、`FileReader`、Canvas 2D、`Blob` 和 `atob`。
   请在客户端执行压缩，不要在服务端渲染期间或纯 Node.js 进程中执行。
   构建目标为 ES2022。
-- 支持 JPEG 和 WebP 输出，默认使用 JPEG。WebP 可保留透明度，JPEG 不保留透明度。
+- 支持 JPEG 和 WebP 输出，默认使用 WebP。WebP 可保留透明度，JPEG 不保留透明度。
   不保留动画和原文件元数据。输入格式的支持取决于浏览器的图片解码器。
 - WebP 输出需要浏览器支持对应编码。不支持时 Canvas 会回退为 PNG，实际格式以
   数据 URL 头部和 `blob.type` 为准。
